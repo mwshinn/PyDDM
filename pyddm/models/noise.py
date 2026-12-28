@@ -50,8 +50,11 @@ class Noise(Dependence):
             DOWN = -0.5*noise**2 * dt/dx**2 * np.ones(len(x)-1)
         else:
             D = 1.0*noise**2 * dt/dx**2
-            UP = -0.5*(0.5*(noise[1:]+noise[:-1]))**2 * dt/dx**2
-            DOWN = -0.5*(0.5*(noise[1:]+noise[:-1]))**2 * dt/dx**2
+            # The noise is inside the second derivative of the Fokker-Planck
+            # equation, so each entry uses the noise at the grid point that
+            # its column stands for, not an average of the two points.
+            UP = -0.5*noise[1:]**2 * dt/dx**2
+            DOWN = -0.5*noise[:-1]**2 * dt/dx**2
         if implicit:
             D[0] += DOWN[0]
             D[-1] += UP[-1]

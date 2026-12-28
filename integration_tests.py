@@ -120,6 +120,15 @@ class TestSimulation(TestCase):
         m = ddm.Model(bound=ddm.BoundCollapsingLinear(B=1, t=2))
         _modeltest_numerical_vs_analytical(m, method="implicit", max_diff=.3, mean_diff=.2, prob_diff=.05)
         _modeltest_numerical_vs_analytical(m, method="c", max_diff=.3, mean_diff=.2, prob_diff=.05)
+    def test_noise_depends_on_position(self):
+        """Without drift, both bounds are equally likely from the center, whatever the noise"""
+        m = ddm.Model(name="Position-dependent noise", drift=ddm.DriftConstant(drift=0),
+                      noise=ddm.NoiseLinear(noise=1, x=.4, t=0), bound=ddm.BoundConstant(B=1),
+                      dx=.01, dt=.01, T_dur=10)
+        for sol in [m.solve_numerical_c(), m.solve_numerical_cn(),
+                    m.solve_numerical_implicit(force_python=True)]:
+            assert abs(sol.prob("_top") - .5) < .005
+            assert abs(sol.prob("_bottom") - .5) < .005
     def test_overlay_chain_distribution_integrates_to_1(self):
         """Overlays integrate to 1"""
         m = ddm.Model(name="Overlay_test", drift=ddm.DriftConstant(drift=2), T_dur=5,

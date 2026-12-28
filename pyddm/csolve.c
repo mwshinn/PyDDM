@@ -339,8 +339,8 @@ int _implicit_time(int Tsteps, double *pdfchoice1, double *pdfchoice2, double *p
       D_copy[j] = D[j];
     }
     for (j=0; j<Xsteps-1; j++) {
-      DU[j]      =  .5*drift[i*dmultt+(j+1)*dmultx]*dt * dxinv - .125*(noise[i*nmultt+j*nmultx]+noise[i*nmultt+(j+1)*nmultx])*(noise[i*nmultt+j*nmultx]+noise[i*nmultt+(j+1)*nmultx]) * dt * dxinv * dxinv;
-      DL[j]      = -.5*drift[i*dmultt+j*dmultx]*dt * dxinv - .125*(noise[i*nmultt+j*nmultx]+noise[i*nmultt+(j+1)*nmultx])*(noise[i*nmultt+j*nmultx]+noise[i*nmultt+(j+1)*nmultx]) * dt * dxinv * dxinv;
+      DU[j]      =  .5*drift[i*dmultt+(j+1)*dmultx]*dt * dxinv - .5*noise[i*nmultt+(j+1)*nmultx]*noise[i*nmultt+(j+1)*nmultx] * dt * dxinv * dxinv;
+      DL[j]      = -.5*drift[i*dmultt+j*dmultx]*dt * dxinv - .5*noise[i*nmultt+j*nmultx]*noise[i*nmultt+j*nmultx] * dt * dxinv * dxinv;
       DU_copy[j] = DU[j];
       DL_copy[j] = DL[j];
     }
@@ -553,8 +553,8 @@ int _cn_time(int Tsteps, double *pdfchoice1, double *pdfchoice2, double *pdfcurr
     }
     for (j=0; j<n_outer-1; j++) {
       k = start_current+j;
-      DU[j] = .25*drift[i*dmultt+(k+1)*dmultx]*local_dt * dxinv - .0625*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx])*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
-      DL[j] = -.25*drift[i*dmultt+k*dmultx]*local_dt * dxinv - .0625*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx])*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
+      DU[j] = .25*drift[i*dmultt+(k+1)*dmultx]*local_dt * dxinv - .25*noise[i*nmultt+(k+1)*nmultx]*noise[i*nmultt+(k+1)*nmultx] * local_dt * dxinv * dxinv;
+      DL[j] = -.25*drift[i*dmultt+k*dmultx]*local_dt * dxinv - .25*noise[i*nmultt+k*nmultx]*noise[i*nmultt+k*nmultx] * local_dt * dxinv * dxinv;
     }
     if (n_outer > 1) {
       D[0] += DL[0];
@@ -572,8 +572,8 @@ int _cn_time(int Tsteps, double *pdfchoice1, double *pdfchoice2, double *pdfcurr
     }
     for (j=0; j<n_outer_prev-1; j++) {
       k = start_prev+j;
-      DU_prev[j] = -.25*drift[iprev*dmultt+(k+1)*dmultx]*local_dt * dxinv + .0625*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx])*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
-      DL_prev[j] = .25*drift[iprev*dmultt+k*dmultx]*local_dt * dxinv + .0625*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx])*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
+      DU_prev[j] = -.25*drift[iprev*dmultt+(k+1)*dmultx]*local_dt * dxinv + .25*noise[iprev*nmultt+(k+1)*nmultx]*noise[iprev*nmultt+(k+1)*nmultx] * local_dt * dxinv * dxinv;
+      DL_prev[j] = .25*drift[iprev*dmultt+k*dmultx]*local_dt * dxinv + .25*noise[iprev*nmultt+k*nmultx]*noise[iprev*nmultt+k*nmultx] * local_dt * dxinv * dxinv;
     }
     if (n_outer_prev > 1) {
       D_prev[0] += DL_prev[0];
@@ -608,8 +608,8 @@ int _cn_time(int Tsteps, double *pdfchoice1, double *pdfchoice2, double *pdfcurr
       }
       for (j=0; j<n_solve-1; j++) {
         k = start_solve+j;
-        DU[j] = .25*drift[i*dmultt+(k+1)*dmultx]*local_dt * dxinv - .0625*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx])*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
-        DL[j] = -.25*drift[i*dmultt+k*dmultx]*local_dt * dxinv - .0625*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx])*(noise[i*nmultt+k*nmultx]+noise[i*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
+        DU[j] = .25*drift[i*dmultt+(k+1)*dmultx]*local_dt * dxinv - .25*noise[i*nmultt+(k+1)*nmultx]*noise[i*nmultt+(k+1)*nmultx] * local_dt * dxinv * dxinv;
+        DL[j] = -.25*drift[i*dmultt+k*dmultx]*local_dt * dxinv - .25*noise[i*nmultt+k*nmultx]*noise[i*nmultt+k*nmultx] * local_dt * dxinv * dxinv;
       }
       if (n_solve > 1) {
         D[0] += DL[0];
@@ -626,8 +626,8 @@ int _cn_time(int Tsteps, double *pdfchoice1, double *pdfchoice2, double *pdfcurr
       }
       for (j=0; j<n_inner_prev-1; j++) {
         k = start_prev+j;
-        DU_prev[j] = -.25*drift[iprev*dmultt+(k+1)*dmultx]*local_dt * dxinv + .0625*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx])*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
-        DL_prev[j] = .25*drift[iprev*dmultt+k*dmultx]*local_dt * dxinv + .0625*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx])*(noise[iprev*nmultt+k*nmultx]+noise[iprev*nmultt+(k+1)*nmultx]) * local_dt * dxinv * dxinv;
+        DU_prev[j] = -.25*drift[iprev*dmultt+(k+1)*dmultx]*local_dt * dxinv + .25*noise[iprev*nmultt+(k+1)*nmultx]*noise[iprev*nmultt+(k+1)*nmultx] * local_dt * dxinv * dxinv;
+        DL_prev[j] = .25*drift[iprev*dmultt+k*dmultx]*local_dt * dxinv + .25*noise[iprev*nmultt+k*nmultx]*noise[iprev*nmultt+k*nmultx] * local_dt * dxinv * dxinv;
       }
       if (n_inner_prev > 1) {
         D_prev[0] += DL_prev[0];
